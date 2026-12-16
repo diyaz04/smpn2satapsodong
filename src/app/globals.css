@@ -1,26 +1,45 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Warna diambil dari logo sekolah:
+   hijau (daun) = utama, kuning emas (obor) = aksen, merah (api) = penanda penting */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-brand-950: #0a281e;
+  --color-brand-900: #0f3d2e;
+  --color-brand-800: #155238;
+  --color-brand-700: #1d6b45;
+  --color-brand-600: #2f8a4e;
+  --color-brand-500: #45a557;
+  --color-brand-50: #eef6ec;
+  --color-lime: #8dc63f;
+  --color-gold: #f4c430;
+  --color-gold-dark: #c99a0b;
+  --color-alert: #d62f24;
+  --color-ink: #14201a;
+  --color-muted: #5b6a62;
+  --color-line: #e2e8e1;
+  --color-paper: #f6f8f2;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-jakarta);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-ink);
+}
+
+/* Pengumuman berjalan di beranda */
+@theme {
+  --animate-ticker: ticker 45s linear infinite;
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker { animation: none; }
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
